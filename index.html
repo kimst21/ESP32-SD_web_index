@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32-S3 Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 같은 SD 카드 루트의 style.css 파일을 불러옴 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header class="topbar">
+    <span class="logo">●</span>
+    <span class="title">ESR Platform</span>
+    <span class="badge" id="clock">--:--:--</span>
+  </header>
+
+  <main class="container">
+    <h1>ESP32-S3 SD Web Server</h1>
+    <p class="subtitle">HTML과 CSS를 분리해 SD 카드에서 제공하는 예제</p>
+
+    <!-- 카드 그리드 -->
+    <section class="grid">
+      <div class="tile">
+        <div class="tile-icon blue">HTML</div>
+        <div class="tile-name">index.html</div>
+        <div class="tile-desc">화면의 구조를 담당합니다</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-icon green">CSS</div>
+        <div class="tile-name">style.css</div>
+        <div class="tile-desc">색·여백·모양을 담당합니다</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-icon amber">SD</div>
+        <div class="tile-name">SD Card</div>
+        <div class="tile-desc">두 파일을 저장·제공합니다</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-icon teal">WiFi</div>
+        <div class="tile-name">ESP32-S3</div>
+        <div class="tile-desc">서버로 동작합니다</div>
+      </div>
+    </section>
+
+    <!-- 동작 확인용 버튼 -->
+    <div class="panel">
+      <p>아래 버튼을 누르면 자바스크립트가 동작합니다.</p>
+      <button class="btn" onclick="toggleMessage()">동작 확인</button>
+      <p class="result" id="result"></p>
+    </div>
+  </main>
+
+  <footer class="footer">ESR Platform · ESP32-S3 Edge AI</footer>
+
+  <script>
+    // 헤더 시계 (1초마다 갱신)
+    function tick() {
+      document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // 버튼 클릭 시 메시지 토글
+    let on = false;
+    function toggleMessage() {
+      on = !on;
+      const r = document.getElementById('result');
+      r.textContent = on ? '정상 동작 중입니다.' : '';
+      r.style.color = on ? '#16a34a' : '#888';
+    }
+  </script>
+</body>
+</html>
